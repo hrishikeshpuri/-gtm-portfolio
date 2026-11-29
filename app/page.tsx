@@ -1,6 +1,7 @@
 import Image from "next/image";
 import dynamic from "next/dynamic";
-import { Bot, Cable, Database, Focus, GitBranch, Mail, MapPin, Phone, TrendingUp, Workflow as WorkflowIcon, Layers3, Download } from "lucide-react";
+import { Bot, Cable, Database, Focus, GitBranch, MapPin, TrendingUp, Workflow as WorkflowIcon, Layers3, Download } from "lucide-react";
+import { ContactLink } from "@/components/contact-link";
 import { Navigation } from "@/components/navigation";
 import { Projects } from "@/components/projects";
 import { TechStack } from "@/components/technology-stack";
@@ -41,12 +42,8 @@ export default function Home() {
     sameAs: [linkedin, github].filter(Boolean),
     image: profile ? absoluteUrl(profile) : undefined,
   };
-  const contacts = [
-    { label: portfolio.email, href: emailLink(portfolio.email), icon: Mail },
-    { label: portfolio.phone, href: `tel:${portfolio.phone}`, icon: Phone },
-    { label: "LinkedIn", href: linkedin },
-    { label: "GitHub", href: github },
-  ];
+  const email = emailLink(portfolio.email);
+  const phone = `tel:${portfolio.phone.replace(/[\s().-]/g, "")}`;
 
   return (
     <>
@@ -64,6 +61,10 @@ export default function Home() {
               <div className="actions">
                 {cv && <a href={cv} download className="button button-primary"><Download size={17} aria-hidden="true" /> Download CV</a>}
                 <a href="#contact" className={`button ${cv ? "button-secondary" : "button-primary"}`}>Get in touch</a>
+                {(linkedin || github) && <div className="hero-socials" role="group" aria-label="Social profiles">
+                  <ContactLink channel="linkedin" href={linkedin} />
+                  <ContactLink channel="github" href={github} />
+                </div>}
               </div>
             </div>
             {profile ? (
@@ -101,14 +102,23 @@ export default function Home() {
             <h2 id="contact-title">Let&apos;s engineer growth together.</h2>
             <address>
               <ul className="contact-links">
-                {contacts.map(({ label, href, icon: Icon }) => href && <li key={label}><a href={href}>{Icon && <Icon size={16} aria-hidden="true" />}{label}</a></li>)}
+                <li><ContactLink channel="email" href={email} text={portfolio.email} /></li>
+                <li><ContactLink channel="phone" href={phone} text={portfolio.phone} /></li>
+                {linkedin && <li><ContactLink channel="linkedin" href={linkedin} text="LinkedIn" /></li>}
+                {github && <li><ContactLink channel="github" href={github} text="GitHub" /></li>}
                 <li className="contact-location"><MapPin size={16} aria-hidden="true" />{portfolio.location}</li>
               </ul>
             </address>
           </div>
         </section>
       </main>
-      <footer className="shell footer"><span>{portfolio.name}</span><a href="#home">Back to top</a></footer>
+      <footer className="shell footer">
+        <span>{portfolio.name}</span>
+        <div className="footer-actions">
+          <ContactLink channel="email" href={email} />
+          <a href="#home">Back to top</a>
+        </div>
+      </footer>
     </>
   );
 }
