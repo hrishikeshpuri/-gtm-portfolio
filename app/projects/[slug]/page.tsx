@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { TechnologyTags } from "@/components/technology-stack";
 import { publishedProjects, projectPath, type ProjectImage } from "@/lib/projects";
+import { getProjectTechnologies } from "@/lib/technologies";
 import { webUrl } from "@/lib/portfolio";
 import { absoluteUrl, siteTitle } from "@/lib/site";
 
@@ -44,6 +45,7 @@ export default async function ProjectPage({ params }: Props) {
   const links = [
     { label: "Watch on Loom", url: webUrl(project.loomUrl ?? "") },
     { label: "View on GitHub", url: webUrl(project.githubUrl ?? "") },
+    { label: "Open live demo", url: webUrl(project.demoUrl ?? "") },
   ];
   const sections = [
     { title: "Business problem", paragraphs: [project.businessProblem] },
@@ -60,7 +62,7 @@ export default async function ProjectPage({ params }: Props) {
           <p className="eyebrow">{project.category} · <time dateTime={project.publicationDate}>{publishedDate}</time></p>
           <h1>{project.title}</h1>
           <p className="hero-description">{project.description}</p>
-          <TechnologyTags tools={project.stack} />
+          <TechnologyTags technologies={getProjectTechnologies(project)} legacyTools={project.stack} />
         </header>
         {project.coverImage && <ProjectImage image={project.coverImage} />}
         {sections.map(({ title, paragraphs }) => paragraphs.some((paragraph) => paragraph.trim()) && (

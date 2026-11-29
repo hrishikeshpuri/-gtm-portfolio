@@ -3,7 +3,7 @@ import dynamic from "next/dynamic";
 import { Bot, Cable, Database, Focus, GitBranch, Mail, MapPin, Phone, TrendingUp, Workflow as WorkflowIcon, Layers3, Download } from "lucide-react";
 import { Navigation } from "@/components/navigation";
 import { Projects } from "@/components/projects";
-import { TechnologyStack } from "@/components/technology-stack";
+import { TechStack } from "@/components/technology-stack";
 import { Reveal } from "@/components/reveal";
 import { emailLink, portfolio, webUrl } from "@/lib/portfolio";
 import { publishedProjects } from "@/lib/projects";
@@ -93,7 +93,7 @@ export default function Home() {
             ))}
           </div>
         </section>
-        <TechnologyStack groups={portfolio.technologyGroups} legacyTools={portfolio.tools} />
+        <TechStack />
         {profile && <div className="shell section workflow-section"><Workflow /></div>}
         <Projects />
         <section className="shell section contact-section" id="contact" aria-labelledby="contact-title" tabIndex={-1}>

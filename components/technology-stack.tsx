@@ -1,34 +1,54 @@
-import { technologyCategories, type TechnologyGroups } from "@/lib/portfolio";
+import { TechStackItem } from "@/components/tech-stack-item";
+import { technologies, technologyCategories, type Technology } from "@/lib/technologies";
 
-export function TechnologyTags({ tools }: { tools: readonly string[] }) {
-  const names = [...new Set(tools.map((tool) => tool.trim()).filter(Boolean))];
+export function TechnologyTags({ technologies: tools, legacyTools = [] }: {
+  technologies: readonly Technology[];
+  legacyTools?: readonly string[];
+}) {
+  const names = new Set(tools.map(({ name }) => name.toLowerCase()));
+  const otherTools = [...new Set(legacyTools.map((tool) => tool.trim()).filter(Boolean))]
+    .filter((tool) => !names.has(tool.toLowerCase()));
 
-  return names.length > 0 && (
-    <ul className="tool-list" aria-label="Technologies">
-      {names.map((tool) => <li key={tool}>{tool}</li>)}
+  return (tools.length > 0 || otherTools.length > 0) && (
+    <ul className="tech-tools" aria-label="Technologies">
+      {tools.map((tool) => <TechStackItem key={tool.id} tool={tool} />)}
+      {otherTools.map((name) => <li className="tech-pill" key={name}>{name}</li>)}
     </ul>
   );
 }
 
-export function TechnologyStack({ groups, legacyTools }: { groups: TechnologyGroups; legacyTools: readonly string[] }) {
-  const categories = technologyCategories
-    .map(({ key, title }) => ({ title, tools: (groups[key] ?? []).filter((tool) => tool.trim()) }))
-    .filter(({ tools }) => tools.length);
-  const categorized = new Set(categories.flatMap(({ tools }) => tools.map((tool) => tool.trim().toLowerCase())));
-  const uncategorized = legacyTools.filter((tool) => tool.trim() && !categorized.has(tool.trim().toLowerCase()));
-  if (!categories.length && !uncategorized.length) return null;
+function TechStackCategory({ title, tools }: { title: string; tools: readonly Technology[] }) {
+  return (
+    <section className="tech-category" aria-label={title}>
+      <h3>{title}</h3>
+      <TechnologyTags technologies={tools} />
+    </section>
+  );
+}
+
+export function TechStack() {
+  const categories = technologyCategories.map(({ id, title }) => ({
+    id,
+    title,
+    tools: technologies.filter(({ category }) => category === id)
+      .sort((a, b) => a.displayOrder - b.displayOrder),
+  })).filter(({ tools }) => tools.length > 0);
+  const toolCount = categories.reduce((total, { tools }) => total + tools.length, 0);
 
   return (
-    <section className="card stack-panel shell" aria-labelledby="stack-title">
-      <h2 id="stack-title">Technology stack</h2>
-      {categories.length > 0 && (
-        <div className="stack-groups">
-          {categories.map(({ title, tools }) => (
-            <div key={title} className="stack-group"><h3>{title}</h3><TechnologyTags tools={tools} /></div>
-          ))}
+    <section className="section shell" id="tech-stack" aria-labelledby="stack-title" tabIndex={-1}>
+      <div className="tech-stack">
+        <header className="tech-stack-header">
+          <div>
+            <h2 id="stack-title">My GTM Engineering Stack</h2>
+            <p>The technologies behind my prospecting, enrichment, automation and intelligent revenue systems.</p>
+          </div>
+          <p className="tech-count">{toolCount} technologies · {categories.length} categories</p>
+        </header>
+        <div className="tech-categories">
+          {categories.map(({ id, title, tools }) => <TechStackCategory key={id} title={title} tools={tools} />)}
         </div>
-      )}
-      <TechnologyTags tools={uncategorized} />
+      </div>
     </section>
   );
 }

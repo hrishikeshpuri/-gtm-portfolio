@@ -1,3 +1,5 @@
+import type { TechnologyId } from "@/lib/technologies";
+
 export type ProjectImage = { src: string; alt: string };
 
 export type Project = {
@@ -7,7 +9,8 @@ export type Project = {
   category: string;
   publicationDate: string;
   coverImage?: ProjectImage;
-  stack: string[];
+  stack?: string[];
+  technologyIds?: TechnologyId[];
   businessProblem: string;
   architecture: string[];
   engineeringDecisions: string[];
@@ -15,6 +18,7 @@ export type Project = {
   verifiedMetrics: { label: string; value: string; context: string }[];
   loomUrl?: string;
   githubUrl?: string;
+  demoUrl?: string;
   caseStudy: string[];
   status: "draft" | "published";
 };

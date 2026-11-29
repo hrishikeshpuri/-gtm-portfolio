@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { publishedProjects, projectPath } from "@/lib/projects";
+import { getProjectTechnologies } from "@/lib/technologies";
 import { TechnologyTags } from "./technology-stack";
 
 export function Projects() {
@@ -17,7 +18,7 @@ export function Projects() {
               <p className="project-meta">{project.category}</p>
               <h3><Link href={projectPath(project.slug)}>{project.title}</Link></h3>
               <p>{project.description}</p>
-              <TechnologyTags tools={project.stack} />
+              <TechnologyTags technologies={getProjectTechnologies(project)} legacyTools={project.stack} />
             </div>
           </article>
         ))}

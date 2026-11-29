@@ -1,13 +1,3 @@
-export const technologyCategories = [
-  { key: "data", title: "Data and enrichment" },
-  { key: "development", title: "AI and development" },
-  { key: "automation", title: "Automation" },
-  { key: "outbound", title: "Outbound infrastructure" },
-  { key: "reporting", title: "CRM and reporting" },
-] as const;
-
-export type TechnologyGroups = Partial<Record<(typeof technologyCategories)[number]["key"], string[]>>;
-
 export const portfolio = {
   name: "Hrishikesh Puri",
   brand: "HP.",
@@ -27,8 +17,6 @@ export const portfolio = {
     "My approach combines API integrations, prospect intelligence, data enrichment and workflow automation to build scalable revenue infrastructure.",
     "I am interested in solving complex GTM challenges through modular systems, reliable data pipelines and measurable engineering outcomes.",
   ],
-  technologyGroups: {} as TechnologyGroups,
-  tools: [] as string[],
 };
 
 export function webUrl(value: string) {
