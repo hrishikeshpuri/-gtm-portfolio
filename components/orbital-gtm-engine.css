@@ -1,0 +1,184 @@
+.orbital-section { min-width: 0; }
+.orbital-heading { margin-bottom: clamp(20px, 3vw, 34px); }
+.orbital-heading > :first-child { margin-bottom: 10px; }
+.orbital-heading > :last-child { margin-top: 14px; color: var(--color-muted); line-height: 1.6; }
+
+.orbital-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
+  gap: clamp(16px, 2.5vw, 32px);
+  align-items: center;
+}
+
+.orbital-instrument {
+  position: relative;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  background: radial-gradient(ellipse at center, var(--surface-rose), transparent 72%), var(--color-background);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+  box-shadow: inset 0 1px 0 var(--color-panel);
+}
+
+.orbital-instrument::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background-image: radial-gradient(#b45c6940 .75px, transparent .85px);
+  background-size: 16px 16px;
+  mask-image: radial-gradient(ellipse, transparent 12%, #000 75%);
+}
+
+.orbital-board { position: relative; width: 100%; max-width: 600px; aspect-ratio: 1; container-type: inline-size; }
+.orbital-rotatingLayers { position: absolute; inset: 0; overflow: clip; pointer-events: none; }
+.orbital-track { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; color: var(--color-accent); }
+.orbital-connectionRing, .orbital-orbitBase, .orbital-hubBezel { stroke: currentColor; stroke-opacity: .44; }
+.orbital-orbitArc { stroke: currentColor; stroke-width: 2; stroke-opacity: .65; }
+.orbital-orbitParticle, .orbital-terminal { fill: var(--button-rose); stroke: var(--color-background); stroke-width: 1.5; }
+.orbital-tick { stroke: currentColor; stroke-opacity: .46; }
+.orbital-tickMajor { stroke: currentColor; stroke-width: 1.5; stroke-opacity: .76; }
+.orbital-dataOrbit { animation: orbital-spin 18s linear infinite; }
+.orbital-dial { animation: orbital-spin 45s linear infinite; }
+@keyframes orbital-spin { to { transform: rotate(-360deg); } }
+.orbital-core { stroke: currentColor; animation: orbital-breathe 4s ease-in-out infinite; }
+@keyframes orbital-breathe { 0%, 100% { opacity: .42; } 50% { opacity: .88; } }
+.orbital-hubFace { stroke: currentColor; stroke-opacity: .7; filter: drop-shadow(0 5px 10px #8c435226); }
+.orbital-hubTicks { stroke: currentColor; stroke-opacity: .65; stroke-width: 2; stroke-dasharray: 1 5; }
+.orbital-hub {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  justify-items: center;
+  gap: clamp(3px, 1.1cqi, 7px);
+  color: var(--hover-rose);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.orbital-hub svg { width: clamp(17px, 5cqi, 27px); height: auto; }
+.orbital-hub strong { font: 650 clamp(.6rem, 2.55cqi, .92rem)/1.15 var(--font-mono); letter-spacing: .065em; }
+.orbital-hub span { color: var(--color-muted); font-size: clamp(.56rem, 2.35cqi, .76rem); }
+
+.orbital-spoke, .orbital-junction { stroke: currentColor; opacity: .42; transition: opacity .25s, stroke .25s; }
+.orbital-junction { fill: var(--color-panel); }
+.orbital-signal, .orbital-signalParticles { stroke: var(--hover-rose); opacity: 0; transition: opacity .25s; }
+.orbital-signal { stroke-dasharray: 6 4; stroke-width: 2; }
+.orbital-signalParticles { stroke-width: 4.5; stroke-linecap: round; stroke-dasharray: .1 24.9; }
+.orbital-connection[data-active="true"] .orbital-spoke { stroke: var(--hover-rose); opacity: .85; filter: drop-shadow(0 0 3px var(--color-accent)); }
+.orbital-connection[data-active="true"] .orbital-junction { opacity: 1; fill: var(--surface-rose); stroke: var(--hover-rose); }
+.orbital-connection[data-active="true"] .orbital-signal { opacity: .75; animation: orbital-flow 1.3s linear infinite; }
+.orbital-connection[data-active="true"] .orbital-signalParticles { opacity: 1; animation: orbital-flow 2.8s linear infinite; }
+@keyframes orbital-flow { to { stroke-dashoffset: -100; } }
+
+.orbital-nodeAnchor { position: absolute; transform: translate(-50%, -50%); }
+.orbital-node {
+  display: flex;
+  align-items: center;
+  gap: clamp(5px, 1.35cqi, 9px);
+  min-height: 44px;
+  padding: 5px clamp(6px, 1.75cqi, 11px);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--color-panel);
+  color: var(--color-muted);
+  box-shadow: 0 3px 9px #8c435214;
+  cursor: pointer;
+  text-align: left;
+  white-space: nowrap;
+  transition: border-color .25s, box-shadow .25s, color .25s;
+}
+.orbital-node[data-active="true"] {
+  border-color: var(--button-rose);
+  color: var(--hover-rose);
+  box-shadow: 0 4px 14px #8c435226, 0 0 0 3px #f5dfdfb3;
+}
+.orbital-nodeIcon { display: grid; place-items: center; flex: none; color: var(--button-rose); }
+.orbital-nodeText { display: grid; gap: 2px; }
+.orbital-nodeText > span { font: 550 .59rem/1 var(--font-mono); color: var(--button-rose); }
+.orbital-nodeText > strong { font: 640 clamp(.73rem, 2.55cqi, .86rem)/1.15 var(--font-sans); }
+
+.orbital-panel {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  align-self: stretch;
+  min-width: 0;
+  background: var(--color-panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-soft);
+}
+.orbital-detail { align-content: center; padding: clamp(20px, 3.2vw, 46px); }
+.orbital-counter { color: var(--button-rose); font: 630 .8rem/1.4 var(--font-mono); letter-spacing: .08em; }
+.orbital-counter span { color: var(--color-muted); font-weight: 450; }
+.orbital-detail h3 { margin-top: 11px; font-size: clamp(1.9rem, 3.5vw, 3.1rem); letter-spacing: -.055em; }
+.orbital-description { margin-top: 9px; min-height: 4.65em; font-size: .95rem; line-height: 1.55; color: var(--color-muted); }
+.orbital-detail h4 { margin-top: 16px; font-size: .85rem; letter-spacing: 0; }
+.orbital-capabilities { display: grid; gap: 7px; margin-top: 10px; min-height: 6.5rem; }
+.orbital-capabilities li { display: flex; gap: 9px; align-items: baseline; color: var(--color-muted); font-size: .88rem; }
+.orbital-capabilities li::before { content: ""; flex: none; width: 5px; height: 5px; border-radius: 50%; background: var(--color-accent); transform: translateY(-2px); }
+.orbital-tools { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; min-height: 62px; align-content: start; }
+.orbital-tool {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 7px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-size: .75rem;
+  font-weight: 540;
+}
+.orbital-tool img { width: 16px; height: 16px; object-fit: contain; }
+
+.orbital-controls {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 71px;
+  padding: 11px clamp(15px, 3.2vw, 46px);
+  border-top: 1px solid var(--line);
+}
+.orbital-controls button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 44px;
+  min-height: 44px;
+  padding-inline: 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  color: var(--hover-rose);
+  font-size: .8rem;
+  font-weight: 620;
+  cursor: pointer;
+}
+.orbital-controls button:hover, .orbital-controls .orbital-play { background: var(--color-background); border-color: var(--color-accent); }
+.orbital-controls .orbital-resume { margin-inline-start: auto; }
+.orbital-progress { width: 30px; height: 30px; margin-inline-start: auto; stroke: var(--line); stroke-width: 2; }
+.orbital-countdown {
+  stroke: var(--button-rose);
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  transform: rotate(-90deg);
+  transform-origin: center;
+  animation: orbital-countdown 5s linear both;
+}
+@keyframes orbital-countdown { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+.orbital-layout[data-motion="false"] :is(.orbital-dataOrbit, .orbital-dial, .orbital-core, .orbital-signal, .orbital-signalParticles),
+.orbital-countdown[data-running="false"] { animation-play-state: paused; }
+.orbital-layout[data-motion="false"] :is(.orbital-node, .orbital-spoke, .orbital-junction, .orbital-signal, .orbital-signalParticles) { transition: none; }
+
+@media (max-width: 850px) {
+  .orbital-layout { grid-template-columns: minmax(0, 1fr); max-width: 620px; margin-inline: auto; }
+  .orbital-tools { min-height: 32px; }
+}
+@media (max-width: 450px) {
+  .orbital-tick { opacity: .55; }
+  .orbital-description { min-height: 4.65em; }
+  .orbital-tools { min-height: 61px; }
+}

@@ -9,7 +9,7 @@ import { emailLink, portfolio, webUrl } from "@/lib/portfolio";
 import { publishedProjects } from "@/lib/projects";
 import { absoluteUrl, publicAsset } from "@/lib/site";
 
-const Workflow = dynamic(() => import("@/components/workflow").then((module) => module.Workflow));
+const OrbitalGTMEngine = dynamic(() => import("@/components/orbital-gtm-engine").then((module) => module.OrbitalGTMEngine));
 
 const capabilities = [
   { title: "GTM Engineering", description: "Connect prospecting, qualification and activation into one revenue workflow.", icon: Focus },
@@ -70,7 +70,7 @@ export default function Home() {
               <figure className="hero-portrait">
                 <Image src={profile} alt={portfolio.profile.alt} width={portfolio.profile.width} height={portfolio.profile.height} sizes="(max-width: 520px) 90vw, 470px" preload />
               </figure>
-            ) : <Workflow />}
+            ) : <OrbitalGTMEngine />}
           </div>
         </section>
         <section className="section shell about" id="about" aria-labelledby="about-title" tabIndex={-1}>
@@ -94,7 +94,7 @@ export default function Home() {
           </div>
         </section>
         <TechStack />
-        {profile && <div className="shell section workflow-section"><Workflow /></div>}
+        {profile && <div className="shell section"><OrbitalGTMEngine /></div>}
         <Projects />
         <section className="shell section contact-section" id="contact" aria-labelledby="contact-title" tabIndex={-1}>
           <div className="contact">
