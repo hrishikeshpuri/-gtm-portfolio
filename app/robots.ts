@@ -1,0 +1,9 @@
+import type { MetadataRoute } from "next";
+import { absoluteUrl } from "@/lib/site";
+
+export default function robots(): MetadataRoute.Robots {
+  const sitemap = absoluteUrl("/sitemap.xml");
+  return sitemap
+    ? { rules: { userAgent: "*", allow: "/" }, sitemap }
+    : { rules: { userAgent: "*", disallow: "/" } };
+}
