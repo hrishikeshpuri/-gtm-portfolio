@@ -2,6 +2,8 @@
 
 This Next.js App Router portfolio uses local configuration and builds without a database, CMS, API key, or environment secret.
 
+Production runs at [hrishikeshpuri.vercel.app](https://hrishikeshpuri.vercel.app).
+
 ## Local development and validation
 
 Use Node.js 22 LTS and run the following from the project directory. On Windows PowerShell, use `npm.cmd` and `npx.cmd` if execution policy blocks the PowerShell shims.
@@ -24,17 +26,17 @@ The production build generates the Next.js route types before the standalone Typ
 
 ## GitHub and Vercel
 
-1. Create an empty repository on GitHub. In this project, run `git init -b main` if it has no Git repository yet. Review `git status --short --ignored`, stage the intended files, and review the staged file list with `git diff --cached --name-only` before committing. Keep private originals in `.private-assets/` and include only publication-ready assets explicitly intended for anonymous download.
-2. Commit the source, connect the GitHub repository with `git remote add origin <your-repository-url>`, and run `git push -u origin main`.
-3. Import the GitHub repository into Vercel. Leave the framework preset on Next.js, the root on this project, and the build/output settings on their defaults. Choose a supported Node.js version, such as 22.x.
-4. In the Vercel project, set `NEXT_PUBLIC_SITE_URL` for the **Production** environment to the actual public HTTPS origin, then deploy or redeploy. If you deploy before you know the URL, copy the production URL from Vercel and set it before redeploying. The value must be a full absolute origin. For local configuration, copy `.env.example` to `.env.local` and set the same variable as needed.
-5. Check the live homepage, `/robots.txt`, `/sitemap.xml`, and `/opengraph-image`. The canonical origin defaults to `https://gtm-portfolio-sigma.vercel.app`.
+1. The GitHub repository `hrishikeshpuri/-gtm-portfolio` is connected to the Vercel project `gtm-portfolio`. A push to `main` triggers a production deployment.
+2. Vercel Production uses `NEXT_PUBLIC_SITE_URL=https://hrishikeshpuri.vercel.app`. The default in `lib/site.ts` matches it. For a local override, copy `.env.example` to `.env.local` and set the desired absolute origin.
+3. Run the validation checks above, review `git status`, and stage only the intended files. Keep private originals outside `public/` and include only publication-ready assets.
+4. After pushing an approved change, confirm that Vercel reports the commit as Ready. Check the live pages, `/robots.txt`, `/sitemap.xml`, and `/opengraph-image` on the production domain.
 
 ## Update the portfolio
 
 - Edit `lib/portfolio.ts` for your name, title, contact links, biography, SEO description, and hero copy.
 - Replace the portrait at `public/images/profile.png`. If the new portrait has different dimensions or a different extension, update `profile.width`, `profile.height`, and `profile.src` in `lib/portfolio.ts` as needed. Without this file, the hero uses the interactive workflow.
 - Put the CV you intend anyone to download at `public/documents/Hrishikesh-Puri-CV.pdf`. Confirm the PDF contains only information you want publicly accessible. The download control is omitted until the file exists. Add or replace these assets before the deployment build.
+- See the [background guide](BACKGROUND_GUIDE.md) to update Professional Experience and Education & Beyond.
 
 ## Publish a project
 

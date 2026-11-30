@@ -3,7 +3,7 @@ import path from "node:path";
 import { portfolio, webUrl } from "./portfolio";
 
 const configuredUrl = webUrl(process.env.NEXT_PUBLIC_SITE_URL ?? "");
-export const siteUrl = new URL(new URL(configuredUrl || "https://gtm-portfolio-sigma.vercel.app").origin);
+export const siteUrl = new URL(new URL(configuredUrl || "https://hrishikeshpuri.vercel.app").origin);
 export const siteTitle = `${portfolio.name} | ${portfolio.title}`;
 
 export function absoluteUrl(pathname: string) {
