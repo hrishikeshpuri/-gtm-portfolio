@@ -1,13 +1,12 @@
 import Image from "next/image";
+import Link from "next/link";
 import dynamic from "next/dynamic";
 import { Bot, Cable, Database, Focus, GitBranch, MapPin, TrendingUp, Workflow as WorkflowIcon, Layers3, Download } from "lucide-react";
 import { ContactLink } from "@/components/contact-link";
 import { Navigation } from "@/components/navigation";
-import { Projects } from "@/components/projects";
 import { TechStack } from "@/components/technology-stack";
 import { Reveal } from "@/components/reveal";
 import { emailLink, portfolio, webUrl } from "@/lib/portfolio";
-import { publishedProjects } from "@/lib/projects";
 import { absoluteUrl, publicAsset } from "@/lib/site";
 
 const OrbitalGTMEngine = dynamic(() => import("@/components/orbital-gtm-engine").then((module) => module.OrbitalGTMEngine));
@@ -49,7 +48,7 @@ export default function Home() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person).replace(/</g, "\\u003c") }} />
       <a href="#main" className="skip-link">Skip to content</a>
-      <Navigation brand={portfolio.brand} name={portfolio.name} hasProjects={publishedProjects.length > 0} />
+      <Navigation brand={portfolio.brand} name={portfolio.name} />
       <main id="main" tabIndex={-1}>
         <section className="hero" id="home" aria-labelledby="hero-title" tabIndex={-1}>
           <div className="shell hero-grid">
@@ -66,6 +65,7 @@ export default function Home() {
                   <ContactLink channel="github" href={github} />
                 </div>}
               </div>
+              <Link className="project-cta hero-project-link" href="/projects">Explore Projects <span aria-hidden="true">↗</span></Link>
             </div>
             {profile ? (
               <figure className="hero-portrait">
@@ -96,7 +96,6 @@ export default function Home() {
         </section>
         <TechStack />
         {profile && <div className="shell section"><OrbitalGTMEngine /></div>}
-        <Projects />
         <section className="shell section contact-section" id="contact" aria-labelledby="contact-title" tabIndex={-1}>
           <div className="contact">
             <h2 id="contact-title">Let&apos;s engineer growth together.</h2>

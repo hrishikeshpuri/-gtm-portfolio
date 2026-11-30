@@ -1,28 +1,29 @@
-import Image from "next/image";
-import Link from "next/link";
+﻿import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { publishedProjects, projectPath } from "@/lib/projects";
-import { getProjectTechnologies } from "@/lib/technologies";
-import { TechnologyTags } from "./technology-stack";
+import { publicAsset } from "@/lib/site";
+import { ProjectThumbnail } from "./project-thumbnail";
+import { ProjectTechnologyPills } from "./project-technology-pills";
 
 export function Projects() {
-  if (!publishedProjects.length) return null;
-
   return (
-    <section className="section shell" id="projects" aria-labelledby="projects-title" tabIndex={-1}>
-      <h2 id="projects-title">Projects</h2>
-      <div className="project-grid">
-        {publishedProjects.map((project) => (
-          <article className="card project-card" key={project.slug}>
-            {project.coverImage && <div className="project-media"><Image src={project.coverImage.src} alt={project.coverImage.alt} fill sizes="(max-width: 720px) 90vw, 550px" /></div>}
-            <div className="project-card-copy">
-              <p className="project-meta">{project.category}</p>
-              <h3><Link href={projectPath(project.slug)}>{project.title}</Link></h3>
-              <p>{project.description}</p>
-              <TechnologyTags technologies={getProjectTechnologies(project)} legacyTools={project.stack} />
+    <div className="project-grid">
+      {publishedProjects.map((project, index) => (
+        <article key={project.slug}>
+          <Link href={projectPath(project.slug)} className="card project-card">
+            <div className="project-media">
+              <ProjectThumbnail src={project.thumbnail && publicAsset(project.thumbnail)} sizes="(max-width: 720px) 90vw, 560px" eager={index === 0} />
             </div>
-          </article>
-        ))}
-      </div>
-    </section>
+            <div className="project-card-copy">
+              <p className="project-meta"><span>Project {project.id}</span><span>{project.category}</span></p>
+              <h2>{project.title}</h2>
+              <p>{project.shortDescription}</p>
+              <ProjectTechnologyPills ids={project.technologyIds} />
+              <span className="project-cta">View Project <ArrowUpRight size={16} aria-hidden="true" /></span>
+            </div>
+          </Link>
+        </article>
+      ))}
+    </div>
   );
 }

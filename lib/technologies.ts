@@ -161,10 +161,30 @@ export const technologies = [
     websiteUrl: "https://supabase.com/", associatedProjects: [], displayOrder: 34 },
 ] as const satisfies readonly Technology[];
 
-export type TechnologyId = (typeof technologies)[number]["id"];
+type TechnologyBadge = { name: string; logoPath?: string };
+const projectTechnologies = {
+  claygent: { name: "Claygent (Clay capability)" },
+  "openai-api": { name: "OpenAI API", logoPath: "/logos/openai-api.svg" },
+  python: { name: "Python", logoPath: "/logos/python.png" },
+  skrapp: { name: "Skrapp.io", logoPath: "/logos/skrapp.png" },
+  sqlite: { name: "SQLite", logoPath: "/logos/sqlite.svg" },
+  pandas: { name: "Pandas", logoPath: "/logos/pandas.svg" },
+  streamlit: { name: "Streamlit", logoPath: "/logos/streamlit.svg" },
+  plotly: { name: "Plotly", logoPath: "/logos/plotly.png" },
+  "google-sheets": { name: "Google Sheets", logoPath: "/logos/google-sheets.png" },
+  csv: { name: "CSV" },
+  "lemlist-export": { name: "Lemlist-compatible exports", logoPath: "/logos/lemlist.png" },
+} satisfies Record<string, TechnologyBadge>;
 
-export function getProjectTechnologies(project: { slug: string; technologyIds?: readonly TechnologyId[] }) {
-  return technologies.filter((tool: Technology) =>
-    project.technologyIds?.some((id) => id === tool.id) || tool.associatedProjects.includes(project.slug),
-  ).sort((a, b) => a.displayOrder - b.displayOrder);
-}
+type HomepageTechnologyId = (typeof technologies)[number]["id"];
+export type TechnologyId = HomepageTechnologyId | keyof typeof projectTechnologies;
+
+const homepageBadges = Object.fromEntries(
+  technologies.map(({ id, name, logoPath }) => [id, { name, logoPath }]),
+) as Record<HomepageTechnologyId, TechnologyBadge>;
+
+export const technologyRegistry: Record<TechnologyId, TechnologyBadge> = {
+  ...homepageBadges,
+  ...projectTechnologies,
+  codex: { ...homepageBadges.codex, name: "OpenAI Codex" },
+};

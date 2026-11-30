@@ -3,11 +3,11 @@ import path from "node:path";
 import { portfolio, webUrl } from "./portfolio";
 
 const configuredUrl = webUrl(process.env.NEXT_PUBLIC_SITE_URL ?? "");
-export const siteUrl = configuredUrl ? new URL(new URL(configuredUrl).origin) : undefined;
+export const siteUrl = new URL(new URL(configuredUrl || "https://gtm-portfolio-sigma.vercel.app").origin);
 export const siteTitle = `${portfolio.name} | ${portfolio.title}`;
 
 export function absoluteUrl(pathname: string) {
-  return siteUrl ? new URL(pathname, siteUrl).href : undefined;
+  return new URL(pathname, siteUrl).href;
 }
 
 export function publicAsset(src: string) {

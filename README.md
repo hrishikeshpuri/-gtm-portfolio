@@ -28,7 +28,7 @@ The production build generates the Next.js route types before the standalone Typ
 2. Commit the source, connect the GitHub repository with `git remote add origin <your-repository-url>`, and run `git push -u origin main`.
 3. Import the GitHub repository into Vercel. Leave the framework preset on Next.js, the root on this project, and the build/output settings on their defaults. Choose a supported Node.js version, such as 22.x.
 4. In the Vercel project, set `NEXT_PUBLIC_SITE_URL` for the **Production** environment to the actual public HTTPS origin, then deploy or redeploy. If you deploy before you know the URL, copy the production URL from Vercel and set it before redeploying. The value must be a full absolute origin. For local configuration, copy `.env.example` to `.env.local` and set the same variable as needed.
-5. Check the live homepage, `/robots.txt`, `/sitemap.xml`, and `/opengraph-image`. Without a configured origin, canonical URLs are omitted, the sitemap is empty, and robots rules disallow crawling.
+5. Check the live homepage, `/robots.txt`, `/sitemap.xml`, and `/opengraph-image`. The canonical origin defaults to `https://gtm-portfolio-sigma.vercel.app`.
 
 ## Update the portfolio
 
@@ -42,11 +42,7 @@ Add or update technologies in `lib/technologies.ts`. Use a stable lowercase ID, 
 
 On a touch screen, tap a technology to read its description, then tap it again to open its website. Keyboard users can focus a tool to read its description, press Escape to close it, or press Enter to follow the link.
 
-Add an entry to the `projects` array in `lib/projects.ts`. The `Project` type documents all fields. Use a unique lowercase, hyphenated slug and a `YYYY-MM-DD` publication date. Write the business problem, architecture, engineering decisions, and detailed case study. Keep metrics empty until verified, and include the context behind each figure you publish.
-
-Store approved cover images and screenshots under `public/` and set root-relative paths and descriptive alt text. Add verified `technologyIds` from the catalog to show the existing logos and links automatically. Older entries can keep their plain-text `stack` labels. Set `loomUrl`, `githubUrl`, or `demoUrl` when you have a public video, repository, or demo. Empty sections stay hidden.
-
-Set `status: "published"` when ready and redeploy. The project page, homepage card, navigation link, and sitemap entry then appear automatically. Drafts never receive public routes. Keep confidential source notes and draft images outside `public/`, whose contents are served directly.
+See the [Projects guide](PROJECTS_GUIDE.md) for publishing to `/projects`, adding project-specific technologies, configuring Loom and attaching a PDF case study. Keep confidential source notes and draft assets outside `public/`.
 
 <details>
 <summary>Official technology logo sources</summary>

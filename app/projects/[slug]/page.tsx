@@ -1,12 +1,13 @@
-import type { Metadata } from "next";
-import Image from "next/image";
+﻿import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { TechnologyTags } from "@/components/technology-stack";
-import { publishedProjects, projectPath, type ProjectImage } from "@/lib/projects";
-import { getProjectTechnologies } from "@/lib/technologies";
+import { ArrowLeft, ArrowRight, Check } from "lucide-react";
+import { LoomVideo } from "@/components/loom-video";
+import { PDFCaseStudyCarousel } from "@/components/pdf-case-study-carousel";
+import { ProjectTechnologyPills } from "@/components/project-technology-pills";
+import { loomEmbedUrl, publishedProjects, projectPath } from "@/lib/projects";
 import { webUrl } from "@/lib/portfolio";
-import { absoluteUrl, siteTitle } from "@/lib/site";
+import { absoluteUrl, publicAsset, siteTitle } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -24,57 +25,88 @@ async function getProject(params: Props["params"]) {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const project = await getProject(params);
   const url = absoluteUrl(projectPath(project.slug));
-  const title = `${project.title} | ${siteTitle}`;
-  const description = project.description;
-  const image = absoluteUrl(project.coverImage?.src || "/opengraph-image");
+  const title = `${project.seo.title} | ${siteTitle}`;
+  const description = project.seo.description;
+  const thumbnail = project.thumbnail && publicAsset(project.thumbnail);
+  const image = absoluteUrl(thumbnail || "/opengraph-image");
   return {
-    title, description,
-    alternates: url ? { canonical: url } : undefined,
-    openGraph: { type: "article", title, description, url, publishedTime: project.publicationDate,
-      images: image ? [{ url: image, alt: project.coverImage?.alt || siteTitle }] : undefined },
-    twitter: { card: "summary_large_image", title, description, images: image ? [image] : undefined },
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: { type: "article", title, description, url, images: [{ url: image, alt: project.title }] },
+    twitter: { card: "summary_large_image", title, description, images: [image] },
   };
-}
-
-function ProjectImage({ image }: { image: ProjectImage }) {
-  return <div className="project-media"><Image src={image.src} alt={image.alt} fill sizes="(max-width: 900px) 90vw, 840px" /></div>;
 }
 
 export default async function ProjectPage({ params }: Props) {
   const project = await getProject(params);
-  const links = [
-    { label: "Watch on Loom", url: webUrl(project.loomUrl ?? "") },
+  const thumbnail = project.thumbnail && publicAsset(project.thumbnail);
+  const pdf = project.caseStudyPdf && publicAsset(project.caseStudyPdf);
+  const embed = loomEmbedUrl(project.loomUrl);
+  const index = publishedProjects.indexOf(project);
+  const previous = publishedProjects[index - 1];
+  const next = publishedProjects[index + 1];
+  const resources = [
     { label: "View on GitHub", url: webUrl(project.githubUrl ?? "") },
-    { label: "Open live demo", url: webUrl(project.demoUrl ?? "") },
+    { label: "Open live demo", url: webUrl(project.liveDemoUrl ?? "") },
   ];
-  const sections = [
-    { title: "Business problem", paragraphs: [project.businessProblem] },
-    { title: "System architecture", paragraphs: project.architecture },
-    { title: "Engineering decisions", paragraphs: project.engineeringDecisions },
-    { title: "Detailed case study", paragraphs: project.caseStudy },
-  ];
-  const publishedDate = new Intl.DateTimeFormat("en", { dateStyle: "long", timeZone: "UTC" }).format(new Date(project.publicationDate));
+
   return (
-    <main className="shell project-page">
-      <Link href="/#projects" className="button button-secondary">Back to projects</Link>
+    <main id="main" tabIndex={-1} className="shell project-page">
+      <Link href="/projects" className="project-cta"><ArrowLeft size={16} aria-hidden="true" /> Back to Projects</Link>
       <article>
         <header>
-          <p className="eyebrow">{project.category} · <time dateTime={project.publicationDate}>{publishedDate}</time></p>
+          <p className="eyebrow">{project.category}</p>
           <h1>{project.title}</h1>
           <p className="hero-description">{project.description}</p>
-          <TechnologyTags technologies={getProjectTechnologies(project)} legacyTools={project.stack} />
         </header>
-        {project.coverImage && <ProjectImage image={project.coverImage} />}
-        {sections.map(({ title, paragraphs }) => paragraphs.some((paragraph) => paragraph.trim()) && (
-          <section key={title} className="project-prose">
-            <h2>{title}</h2>
-            {paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+        {embed ? <LoomVideo key={project.slug} title={project.title} thumbnail={thumbnail} shareUrl={project.loomUrl} embedUrl={embed} /> : <p>Video unavailable.</p>}
+        {pdf && <PDFCaseStudyCarousel file={pdf} title={project.caseStudyTitle || "Case study"} />}
+        <section className="project-prose">
+          <h2>System capabilities</h2>
+          {project.featureHighlights && (
+            <dl className="project-highlights">
+              {project.featureHighlights.map(({ value, label }) => (
+                <div className="card" key={label}><dt>{label}</dt><dd>{value}</dd></div>
+              ))}
+            </dl>
+          )}
+          <ul className="project-capabilities">
+            {project.capabilities.map((capability) => (
+              <li className="card" key={capability}><Check size={17} aria-hidden="true" />{capability}</li>
+            ))}
+          </ul>
+        </section>
+        <section className="project-prose">
+          <h2>Technology stack</h2>
+          <div className="project-stack">
+            {project.technologyCategories.map(({ title, ids }) => (
+              <div className="card" key={title}>
+                <h3>{title}</h3>
+                <ProjectTechnologyPills ids={ids} />
+              </div>
+            ))}
+          </div>
+        </section>
+        {project.engineeringPhilosophy && (
+          <section className="project-prose project-philosophy">
+            <h2>Engineering philosophy</h2>
+            <p>{project.engineeringPhilosophy}</p>
           </section>
-        ))}
-        {!!project.screenshots.length && <section className="project-prose"><h2>Screenshots</h2>{project.screenshots.map((image) => <ProjectImage key={image.src} image={image} />)}</section>}
-        {!!project.verifiedMetrics.length && <section className="project-prose"><h2>Verified performance metrics</h2><dl>{project.verifiedMetrics.map(({ label, value, context }) => <div key={label}><dt>{label}</dt><dd><strong>{value}</strong> — {context}</dd></div>)}</dl></section>}
-        {links.some(({ url }) => url) && <div className="actions">{links.map(({ label, url }) => url && <a key={label} className="button button-secondary" href={url}>{label}</a>)}</div>}
+        )}
+        {resources.some(({ url }) => url) && (
+          <section className="project-prose">
+            <h2>Project resources</h2>
+            <div className="actions">
+              {resources.map(({ label, url }) => url && <a key={label} className="button button-secondary" href={url}>{label}</a>)}
+            </div>
+          </section>
+        )}
       </article>
+      {(previous || next) && <nav className="project-neighbors" aria-label="More projects">
+        {previous && <Link className="project-cta" href={projectPath(previous.slug)}><ArrowLeft size={16} aria-hidden="true" /> {previous.title}</Link>}
+        {next && <Link className="project-cta" rel="next" href={projectPath(next.slug)}>{next.title} <ArrowRight size={16} aria-hidden="true" /></Link>}
+      </nav>}
     </main>
   );
 }

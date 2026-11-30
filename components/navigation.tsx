@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { Menu, X } from "lucide-react";
+import Link from "next/link";
 
 const sections = [
   { id: "home", label: "Home" },
@@ -12,7 +13,7 @@ const sections = [
   { id: "contact", label: "Contact" },
 ];
 
-export function Navigation({ brand, name, hasProjects }: { brand: string; name: string; hasProjects: boolean }) {
+export function Navigation({ brand, name, projectsPage = false }: { brand: string; name: string; projectsPage?: boolean }) {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("home");
   const [scrolled, setScrolled] = useState(false);
@@ -65,13 +66,17 @@ export function Navigation({ brand, name, hasProjects }: { brand: string; name: 
       }
     }}>
       <nav className="shell nav" aria-label="Main navigation">
-        <a href="#home" className="brand brand-mark" aria-label={`${name}, home`} onClick={(event) => navigate(event, "home")}>{brand}</a>
+        <Link href={projectsPage ? "/#home" : "#home"} className="brand brand-mark" aria-label={`${name}, home`} onClick={(event) => navigate(event, "home")}>{brand}</Link>
         <button ref={toggle} className="menu-toggle" type="button" aria-expanded={open} aria-controls="nav-links" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)}>
           {open ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
         </button>
         <div className="nav-links" id="nav-links" data-open={open}>
           <div className="nav-group">
-            {sections.filter(({ id }) => id !== "projects" || hasProjects).map(({ id, label }) => <a key={id} href={`#${id}`} aria-current={active === id ? "location" : undefined} onClick={(event) => navigate(event, id)}>{label}</a>)}
+            {sections.map(({ id, label }) => {
+              const href = id === "projects" ? "/projects" : `${projectsPage ? "/" : ""}#${id}`;
+              const current = projectsPage ? id === "projects" : active === id;
+              return <Link key={id} href={href} aria-current={current ? (projectsPage ? "true" : "location") : undefined} onClick={(event) => navigate(event, id)}>{label}</Link>;
+            })}
           </div>
         </div>
       </nav>
