@@ -2,7 +2,8 @@
 import { Projects } from "@/components/projects";
 import { absoluteUrl, siteTitle } from "@/lib/site";
 
-const title = `Selected Projects | ${siteTitle}`;
+const heading = "Capstone Projects";
+const title = `${heading} | ${siteTitle}`;
 const description = "Intelligent outbound systems, data-driven automation and scalable revenue infrastructure.";
 const url = absoluteUrl("/projects");
 
@@ -18,7 +19,7 @@ export default function ProjectsPage() {
     <main id="main" tabIndex={-1} className="shell project-listing">
       <header>
         <p className="eyebrow">Engineering in Practice</p>
-        <h1>Selected Projects</h1>
+        <h1>{heading}</h1>
         <p className="hero-description">{description}</p>
       </header>
       <Projects />
