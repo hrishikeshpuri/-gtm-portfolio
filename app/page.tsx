@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import dynamic from "next/dynamic";
-import { Bot, Cable, Database, Focus, GitBranch, MapPin, TrendingUp, Workflow as WorkflowIcon, Layers3, Download } from "lucide-react";
+import { Bot, Cable, Database, Download, Focus, GitBranch, Layers3, MapPin, TrendingUp, Workflow as WorkflowIcon } from "lucide-react";
 import { ContactLink } from "@/components/contact-link";
 import { BrandLogo } from "@/components/brand-logo";
 import { Navigation } from "@/components/navigation";
@@ -13,14 +13,54 @@ import { absoluteUrl, publicAsset } from "@/lib/site";
 const OrbitalGTMEngine = dynamic(() => import("@/components/orbital-gtm-engine").then((module) => module.OrbitalGTMEngine));
 
 const capabilities = [
-  { title: "GTM Engineering", description: "Connect prospecting, qualification and activation into one revenue workflow.", icon: Focus },
-  { title: "AI and LLM Automation", description: "Use structured outputs and review steps for research, qualification and personalization.", icon: Bot },
-  { title: "Data Enrichment", description: "Fill and verify account and contact fields with reliable fallbacks.", icon: Database },
-  { title: "API Integration", description: "Connect systems with clear handling for rate limits, retries and failures.", icon: Cable },
-  { title: "Outbound Infrastructure", description: "Design the handoff from targeting and prospect intelligence to campaign activation.", icon: WorkflowIcon },
-  { title: "Workflow Automation", description: "Define triggers, ownership and recovery paths for repeatable processes.", icon: GitBranch },
-  { title: "Revenue Operations", description: "Make routing rules, lifecycle stages and pipeline data easier to manage.", icon: TrendingUp },
-  { title: "Data Engineering", description: "Structure pipelines around validated inputs and traceable transformations.", icon: Layers3 },
+  {
+    title: "GTM Engineering",
+    description: "Architect signal-driven revenue engines that transform fragmented data into intelligent targeting, dynamic segmentation and scalable outbound execution.",
+    tags: ["ICP Scoring", "Market Segmentation", "Revenue Intelligence"],
+    icon: Focus,
+  },
+  {
+    title: "AI & LLM Orchestration",
+    description: "Engineer context-aware AI workflows powered by structured outputs, evidence-backed research, prompt engineering and intelligent decision logic.",
+    tags: ["LLM Integration", "AI Agents", "Structured Outputs"],
+    icon: Bot,
+  },
+  {
+    title: "Data Enrichment & Intelligence",
+    description: "Build multi-provider enrichment waterfalls that maximize data coverage, improve accuracy and optimize API consumption.",
+    tags: ["Enrichment Waterfalls", "Data Verification", "Cost Optimization"],
+    icon: Database,
+  },
+  {
+    title: "API Integration & Orchestration",
+    description: "Connect fragmented technology ecosystems through resilient API integrations, intelligent provider routing and automated failure recovery.",
+    tags: ["REST APIs", "Webhooks", "Rate Limiting", "Fallback Logic"],
+    icon: Cable,
+  },
+  {
+    title: "Outbound Infrastructure",
+    description: "Design signal-triggered outbound engines that combine weighted ICP scoring, dynamic persona selection and contextual AI personalization.",
+    tags: ["Buying Signals", "Persona Mapping", "Campaign Logic"],
+    icon: WorkflowIcon,
+  },
+  {
+    title: "Workflow Automation",
+    description: "Translate complex business logic into event-driven automation systems with conditional branching, intelligent routing and fault-tolerant execution.",
+    tags: ["Event-Driven Architecture", "Conditional Logic", "Orchestration"],
+    icon: GitBranch,
+  },
+  {
+    title: "Revenue Operations",
+    description: "Connect account intelligence, qualification frameworks and lifecycle logic to build a more intelligent revenue operating system.",
+    tags: ["Pipeline Intelligence", "Lead Routing", "Lifecycle Management"],
+    icon: TrendingUp,
+  },
+  {
+    title: "Data Engineering",
+    description: "Transform raw, fragmented datasets into structured intelligence through validated pipelines, entity resolution and traceable data transformations.",
+    tags: ["Data Pipelines", "Schema Validation", "Deduplication"],
+    icon: Layers3,
+  },
 ];
 
 export default function Home() {
@@ -83,13 +123,19 @@ export default function Home() {
           </div>
         </section>
         <section className="section shell" id="expertise" aria-labelledby="capabilities-title" tabIndex={-1}>
-          <h2 id="capabilities-title">Core expertise.</h2>
+          <p className="eyebrow">CORE EXPERTISE</p>
+          <h2 id="capabilities-title">Beyond automation. Engineered intelligence.</h2>
+          <p className="capabilities-intro">Building the systems that connect data, intelligence and revenue execution.</p>
           <div className="capabilities-grid">
-            {capabilities.map(({ title, description, icon: Icon }, index) => (
+            {capabilities.map(({ title, description, tags, icon: Icon }, index) => (
               <Reveal key={title} delay={(index % 4) * 0.055}>
                 <article className="card capability">
-                  <span className="capability-icon"><Icon size={21} aria-hidden="true" /></span>
-                  <h3>{title}</h3><p>{description}</p>
+                  <span className="capability-icon" aria-hidden="true"><Icon size={21} /></span>
+                  <h3><span className="capability-number">{String(index + 1).padStart(2, "0")}.</span> {title}</h3>
+                  <p>{description}</p>
+                  <ul className="capability-tags" aria-label="Tags" role="list">
+                    {tags.map((tag) => <li key={tag}>{tag}</li>)}
+                  </ul>
                 </article>
               </Reveal>
             ))}
