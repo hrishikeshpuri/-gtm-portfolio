@@ -36,4 +36,4 @@ The three supplied originals were copied byte-for-byte. Additional marks came fr
 1. Run `npm run dev` from the repository root. On Windows, use `npm.cmd run dev` if PowerShell blocks the npm script shim.
 2. Open `http://localhost:3000/experience` and `http://localhost:3000/education`, or use the port shown in the terminal. Review the copy and test the mobile menu, card disclosures, and logo loading.
 3. Run `npm run lint`, `npx tsc --noEmit`, and `npm run build`. On Windows, use `npm.cmd` and `npx.cmd` if needed.
-4. Once the changes are approved, commit the intended files, push through the repository’s existing GitHub workflow, and confirm the resulting Vercel deployment.
+4. Once the changes are approved, commit the intended files and push through the repository’s existing GitHub workflow. Confirm the Vercel deployment, then check [Professional Experience](https://hrishikeshpuri.vercel.app/experience) and [Education & Beyond](https://hrishikeshpuri.vercel.app/education) on the primary production domain.

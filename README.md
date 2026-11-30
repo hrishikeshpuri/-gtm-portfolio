@@ -31,6 +31,8 @@ The production build generates the Next.js route types before the standalone Typ
 3. Run the validation checks above, review `git status`, and stage only the intended files. Keep private originals outside `public/` and include only publication-ready assets.
 4. After pushing an approved change, confirm that Vercel reports the commit as Ready. Check the live pages, `/robots.txt`, `/sitemap.xml`, and `/opengraph-image` on the production domain.
 
+The legacy hostname stays connected to the project. The host-specific redirect in `next.config.ts` returns HTTP 308 and forwards the original path and query parameters to the primary domain.
+
 ## Update the portfolio
 
 - Edit `lib/portfolio.ts` for your name, title, contact links, biography, SEO description, and hero copy.

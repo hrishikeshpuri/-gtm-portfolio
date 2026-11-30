@@ -4,6 +4,8 @@ The listing and detail pages use [lib/projects.ts](lib/projects.ts). Each entry 
 
 Use `draft` for work in progress. Setting `status` to `published` includes the project on the listing, generates its detail route and adds it to the sitemap.
 
+Share published projects as `https://hrishikeshpuri.vercel.app/projects/<slug>`. Project pages derive their canonical and social URLs from `lib/site.ts`.
+
 ## Video and technology assets
 
 Set `loomUrl` to the canonical Loom share URL. The viewer derives the embed URL from its video ID. Enable public viewing and embedding in Loom, then verify playback against the site. Retrieve the thumbnail from Loom oEmbed and save an optimized 16:9 WebP at `public/projects/<slug>/thumbnail.webp`. Set `thumbnail` to `/projects/<slug>/thumbnail.webp`. A neutral video frame appears when the thumbnail file is unavailable.

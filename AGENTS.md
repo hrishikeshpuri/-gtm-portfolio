@@ -29,6 +29,7 @@ Use the existing Rose & Cream tokens and shared components. The base background 
 - Maintain projects and media through `lib/projects.ts`, the registry in `lib/technologies.ts`, and [PROJECTS_GUIDE.md](PROJECTS_GUIDE.md). The homepage matrix uses its own technology list within the registry.
 - Maintain verified roles and qualifications in `lib/experience.ts` and `lib/education.ts`. See [BACKGROUND_GUIDE.md](BACKGROUND_GUIDE.md) for dates, statuses, logos, and optional sections.
 - Generate public URLs with `absoluteUrl()` from `lib/site.ts`. Keep the fallback origin, `.env.example`, and Vercel Production's `NEXT_PUBLIC_SITE_URL` aligned. Canonical links, social metadata, JSON-LD, sitemap, and robots use this shared origin.
+- Use the primary production domain in new links. Keep the legacy hostname attached to the existing Vercel project so the permanent redirect in `next.config.ts` can preserve paths and query parameters.
 
 ## Validation and deployment
 
