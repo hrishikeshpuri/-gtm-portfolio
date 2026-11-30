@@ -1,70 +1,35 @@
-"use client";
+﻿"use client";
 
 import Image from "next/image";
-import { useEffect, useId, useRef, useState } from "react";
+import { useId, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
 import type { Technology } from "@/lib/technologies";
 
-export function TechStackItem({ tool }: { tool: Technology }) {
+export function TechnologyRow({ tool, index }: { tool: Technology; index: number }) {
   const tooltipId = useId();
-  const item = useRef<HTMLLIElement>(null);
-  const input = useRef("");
-  const [tooltip, setTooltip] = useState<"hover" | "focus" | "touch" | null>(null);
-  const [offset, setOffset] = useState(0);
-
-  function showTooltip(trigger: typeof tooltip) {
-    const bounds = item.current?.getBoundingClientRect();
-    if (bounds) {
-      const width = Math.min(236, document.documentElement.clientWidth - 24);
-      const left = Math.max(12, Math.min(bounds.left, document.documentElement.clientWidth - width - 12));
-      setOffset(left - bounds.left);
-    }
-    setTooltip(trigger);
-  }
-
-  useEffect(() => {
-    if (!tooltip) return;
-    function dismiss(event: PointerEvent) {
-      if (event.target instanceof Node && !item.current?.contains(event.target)) setTooltip(null);
-    }
-    function escape(event: KeyboardEvent) {
-      if (event.key === "Escape") setTooltip(null);
-    }
-    function resize() {
-      setTooltip(null);
-    }
-    document.addEventListener("pointerdown", dismiss);
-    document.addEventListener("keydown", escape);
-    window.addEventListener("resize", resize);
-    return () => {
-      document.removeEventListener("pointerdown", dismiss);
-      document.removeEventListener("keydown", escape);
-      window.removeEventListener("resize", resize);
-    };
-  }, [tooltip]);
+  const reducedMotion = useReducedMotion();
+  const [dismissed, setDismissed] = useState(false);
 
   return (
-    <li ref={item} className="tech-item"
-      onPointerEnter={(event) => { if (event.pointerType === "mouse") showTooltip("hover"); }}
-      onPointerLeave={() => setTooltip((current) => current === "hover" ? null : current)}>
-      <a className="tech-pill" href={tool.websiteUrl} target="_blank" rel="noopener noreferrer"
-        aria-describedby={tooltipId}
-        onPointerDown={(event) => { input.current = event.pointerType; }}
-        onFocus={(event) => { if (event.currentTarget.matches(":focus-visible")) showTooltip("focus"); }}
-        onBlur={() => setTooltip(null)}
-        onClick={(event) => {
-          if (event.detail && input.current === "touch" && tooltip !== "touch") {
-            event.preventDefault();
-            showTooltip("touch");
-          } else {
-            setTooltip(null);
-          }
-        }}>
-        <Image className="tech-logo" src={tool.logoPath} alt="" width={20} height={20} unoptimized />
-        {tool.name}
-      </a>
-      <span className="tech-tooltip" id={tooltipId} role="tooltip" hidden={!tooltip} style={{ left: offset }}>
-        <span>{tool.description}</span>
-      </span>
-    </li>
+    <motion.li className="tech-matrix-row" data-tooltip-dismissed={dismissed}
+      onPointerLeave={() => setDismissed(false)}
+      initial={reducedMotion ? false : { opacity: 0, y: 4 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: reducedMotion ? 0 : 0.18, delay: reducedMotion ? 0 : index * 0.035 }}>
+      <motion.a href={tool.websiteUrl} target="_blank" rel="noopener noreferrer" aria-describedby={tooltipId}
+        initial="rest" animate="rest"
+        whileHover={reducedMotion ? undefined : "highlight"} whileFocus={reducedMotion ? undefined : "highlight"}
+        onBlur={() => setDismissed(false)}
+        onKeyDown={(event) => { if (event.key === "Escape") setDismissed(true); }}>
+        <Image className="tech-matrix-row-logo" src={tool.logoPath} alt="" width={20} height={20} unoptimized />
+        <span>{tool.name}</span>
+        <motion.span className="tech-matrix-arrow" aria-hidden="true"
+          variants={{ rest: { x: 0, y: 0 }, highlight: { x: 2, y: -2 } }} transition={{ duration: 0.16 }}>
+          <ArrowUpRight size={16} />
+        </motion.span>
+      </motion.a>
+      <span className="tech-matrix-tooltip" id={tooltipId} role="tooltip">{tool.description}</span>
+    </motion.li>
   );
 }
