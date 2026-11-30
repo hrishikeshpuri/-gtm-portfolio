@@ -3,6 +3,7 @@ import Link from "next/link";
 import dynamic from "next/dynamic";
 import { Bot, Cable, Database, Focus, GitBranch, MapPin, TrendingUp, Workflow as WorkflowIcon, Layers3, Download } from "lucide-react";
 import { ContactLink } from "@/components/contact-link";
+import { BrandLogo } from "@/components/brand-logo";
 import { Navigation } from "@/components/navigation";
 import { TechStack } from "@/components/technology-stack";
 import { Reveal } from "@/components/reveal";
@@ -48,7 +49,7 @@ export default function Home() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person).replace(/</g, "\\u003c") }} />
       <a href="#main" className="skip-link">Skip to content</a>
-      <Navigation brand={portfolio.brand} name={portfolio.name} />
+      <Navigation name={portfolio.name} title={portfolio.title} />
       <main id="main" tabIndex={-1}>
         <section className="hero" id="home" aria-labelledby="hero-title" tabIndex={-1}>
           <div className="shell hero-grid">
@@ -112,7 +113,10 @@ export default function Home() {
         </section>
       </main>
       <footer className="shell footer">
-        <span>{portfolio.name}</span>
+        <Link href="#home" className="brand footer-brand" aria-label={`${portfolio.name}, home`}>
+          <BrandLogo size={32} />
+          <span>{portfolio.name}</span>
+        </Link>
         <div className="footer-actions">
           <ContactLink channel="email" href={email} />
           <a href="#home">Back to top</a>

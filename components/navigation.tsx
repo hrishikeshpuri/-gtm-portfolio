@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
+import { BrandLogo } from "./brand-logo";
 
 const sections = [
   { id: "home", label: "Home" },
@@ -13,7 +14,7 @@ const sections = [
   { id: "contact", label: "Contact" },
 ];
 
-export function Navigation({ brand, name, projectsPage = false }: { brand: string; name: string; projectsPage?: boolean }) {
+export function Navigation({ name, title, projectsPage = false }: { name: string; title: string; projectsPage?: boolean }) {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("home");
   const [scrolled, setScrolled] = useState(false);
@@ -66,7 +67,10 @@ export function Navigation({ brand, name, projectsPage = false }: { brand: strin
       }
     }}>
       <nav className="shell nav" aria-label="Main navigation">
-        <Link href={projectsPage ? "/#home" : "#home"} className="brand brand-mark" aria-label={`${name}, home`} onClick={(event) => navigate(event, "home")}>{brand}</Link>
+        <Link href={projectsPage ? "/" : "#home"} className="brand brand-mark" aria-label={`${name}, home`} onClick={(event) => navigate(event, "home")}>
+          <BrandLogo animate />
+          <span className="brand-label"><span>{name}</span><span>{title}</span></span>
+        </Link>
         <button ref={toggle} className="menu-toggle" type="button" aria-expanded={open} aria-controls="nav-links" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)}>
           {open ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
         </button>

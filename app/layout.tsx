@@ -40,7 +40,6 @@ export const metadata: Metadata = {
     description: portfolio.seoDescription,
     images: socialImage ? [{ url: socialImage, alt: siteTitle }] : undefined,
   },
-  icons: { icon: "/icon.svg" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

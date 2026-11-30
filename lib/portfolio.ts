@@ -1,6 +1,5 @@
 export const portfolio = {
   name: "Hrishikesh Puri",
-  brand: "HP.",
   title: "GTM Engineer",
   location: "Germany",
   email: "hrishikeshpuri.de@gmail.com",

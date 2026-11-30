@@ -116,7 +116,36 @@ h3, h4 { line-height: 1.2; letter-spacing: -.035em; }
 
 
 /* Personal branding and published project pages */
-.brand-mark { color: var(--button-rose); font: 680 1.35rem/1 var(--font-mono); min-height: 44px; min-width: 44px; }
+.brand-mark { gap: 7px; min-height: 44px; }
+.brand-logo { display: block; flex: none; }
+.brand-label { display: grid; gap: 4px; white-space: nowrap; letter-spacing: -.025em; font-size: .94rem; line-height: 1; }
+.brand-label > :last-child { color: var(--button-rose); font: 600 .62rem/1 var(--font-mono); letter-spacing: .11em; text-transform: uppercase; }
+.footer-brand { gap: 6px; }
+.brand-network, .brand-network-pulse { transform-origin: 0 0; }
+
+@media (max-width: 720px) {
+  .brand-mark .brand-logo { width: 34px; height: 34px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.brand-mark:hover, .brand-mark:focus-visible) .brand-logo[data-animate] .brand-network,
+  .brand-logo[data-animate]:hover .brand-network { animation: brand-tilt 880ms ease-in-out; }
+  :is(.brand-mark:hover, .brand-mark:focus-visible) .brand-logo[data-animate] .brand-network-node,
+  .brand-logo[data-animate]:hover .brand-network-node { animation: brand-illuminate 380ms ease-in-out; animation-delay: var(--brand-node-delay, 0ms); }
+  :is(.brand-mark:hover, .brand-mark:focus-visible) .brand-logo[data-animate] .brand-network-line,
+  .brand-logo[data-animate]:hover .brand-network-line { animation: brand-line 880ms ease-in-out; }
+  :is(.brand-mark:hover, .brand-mark:focus-visible) .brand-logo[data-animate] .brand-network-pulse,
+  .brand-logo[data-animate]:hover .brand-network-pulse { animation: brand-pulse 640ms 110ms ease-out; }
+  .brand-network-node:nth-child(2) { --brand-node-delay: 85ms; }
+  .brand-network-node:nth-child(3) { --brand-node-delay: 170ms; }
+  .brand-network-node:nth-child(4) { --brand-node-delay: 255ms; }
+  .brand-network-node:nth-child(5) { --brand-node-delay: 340ms; }
+}
+
+@keyframes brand-tilt { 45% { transform: rotate(-8deg); } }
+@keyframes brand-illuminate { 45% { fill: var(--color-accent); r: 6.4px; } }
+@keyframes brand-line { 45% { stroke: var(--color-accent); } }
+@keyframes brand-pulse { 20% { opacity: .7; } 100% { opacity: 0; transform: scale(4); } }
 .hero-name { color: var(--color-foreground); font-size: clamp(1.13rem, 2vw, 1.65rem); font-weight: 620; letter-spacing: -.035em; margin-bottom: 13px; }
 .hero h1 { font-size: clamp(2.7rem, 5.25vw, 5.65rem); max-width: 13ch; overflow-wrap: break-word; }
 .hero-copy > :nth-child(5) { animation-delay: .24s; }
