@@ -28,7 +28,7 @@ Use the existing Rose & Cream tokens and shared components. The base background 
 - Update homepage identity, biography, links, and SEO copy in `lib/portfolio.ts`. The homepage also owns the Core Expertise copy.
 - Maintain projects and media through `lib/projects.ts`, the registry in `lib/technologies.ts`, and [PROJECTS_GUIDE.md](PROJECTS_GUIDE.md). The homepage matrix uses its own technology list within the registry.
 - Maintain verified roles and qualifications in `lib/experience.ts` and `lib/education.ts`. See [BACKGROUND_GUIDE.md](BACKGROUND_GUIDE.md) for dates, statuses, logos, and optional sections.
-- Generate public URLs with `absoluteUrl()` from `lib/site.ts`. Keep the fallback origin, `.env.example`, and Vercel Production's `NEXT_PUBLIC_SITE_URL` aligned. Canonical links, social metadata, JSON-LD, sitemap, and robots use this shared origin.
+- Generate public URLs with `absoluteUrl()` from `lib/site.ts`. Keep the fallback origin and Vercel Production's `NEXT_PUBLIC_SITE_URL` aligned. List variable names with empty values in `.env.example`. Canonical links, social metadata, JSON-LD, sitemap, and robots use this shared origin.
 - Use the primary production domain in new links. Keep the legacy hostname attached to the existing Vercel project so the permanent redirect in `next.config.ts` can preserve paths and query parameters.
 
 ## Validation and deployment
@@ -37,3 +37,5 @@ Use the existing Rose & Cream tokens and shared components. The base background 
 2. Run `npm run lint`, `npm run build`, and `npx tsc --noEmit`. Use the `.cmd` shims on Windows if PowerShell blocks npm or npx.
 3. Review `git status` and the staged diff, then commit and push approved changes to the existing repository. A push to `main` triggers the connected Vercel production build.
 4. Verify that Vercel marks the exact commit Ready. Check the homepage, Projects, Experience, Education, and discovery endpoints on the production origin.
+
+Use [RECOVERY_GUIDE.md](RECOVERY_GUIDE.md) for a fresh clone, Codespaces setup, and the inventory of assets and settings stored outside Git.

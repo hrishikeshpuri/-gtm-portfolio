@@ -4,6 +4,8 @@ This Next.js App Router portfolio uses local configuration and builds without a 
 
 Production runs at [hrishikeshpuri.vercel.app](https://hrishikeshpuri.vercel.app).
 
+See the [recovery guide](RECOVERY_GUIDE.md) to restore the portfolio on another computer or in GitHub Codespaces, verify public assets, and recover the existing deployment setup.
+
 ## Local development and validation
 
 Use Node.js 22 LTS and run the following from the project directory. On Windows PowerShell, use `npm.cmd` and `npx.cmd` if execution policy blocks the PowerShell shims.
@@ -27,7 +29,7 @@ The production build generates the Next.js route types before the standalone Typ
 ## GitHub and Vercel
 
 1. The GitHub repository `hrishikeshpuri/-gtm-portfolio` is connected to the Vercel project `gtm-portfolio`. A push to `main` triggers a production deployment.
-2. Vercel Production uses `NEXT_PUBLIC_SITE_URL=https://hrishikeshpuri.vercel.app`. The default in `lib/site.ts` matches it. For a local override, copy `.env.example` to `.env.local` and set the desired absolute origin.
+2. Vercel Production uses `NEXT_PUBLIC_SITE_URL=https://hrishikeshpuri.vercel.app`. Local builds use the same default from `lib/site.ts`. To override it locally, copy `.env.example` to `.env.local` and fill in the absolute origin.
 3. Run the validation checks above, review `git status`, and stage only the intended files. Keep private originals outside `public/` and include only publication-ready assets.
 4. After pushing an approved change, confirm that Vercel reports the commit as Ready. Check the live pages, `/robots.txt`, `/sitemap.xml`, and `/opengraph-image` on the production domain.
 
