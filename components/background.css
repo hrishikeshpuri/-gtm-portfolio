@@ -1,0 +1,189 @@
+.background-page { max-width: 1060px; padding-top: clamp(24px, 4vw, 45px); }
+.background-crumbs, .background-crumbs li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.background-crumbs { color: var(--color-muted); font-size: .82rem; }
+.background-crumbs a { color: var(--button-rose); text-decoration: underline; text-underline-offset: 4px; }
+.background-header { padding-block: clamp(40px, 6vw, 78px) clamp(28px, 4vw, 47px); border-bottom: 1px solid var(--line); }
+.background-header h1 { max-width: 19ch; font-size: clamp(2.55rem, 5.8vw, 5.3rem); letter-spacing: -.065em; }
+.background-header .hero-description { max-width: 54ch; margin-top: 18px; }
+.background-section { margin-top: clamp(38px, 6vw, 72px); }
+.background-section h2 { font-size: clamp(1.75rem, 3.3vw, 2.75rem); }
+
+.career-overview {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 670px;
+  margin-top: 26px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+  background: var(--color-panel);
+  box-shadow: var(--shadow-soft);
+}
+.career-overview div { display: flex; flex-direction: column-reverse; gap: 4px; padding: clamp(10px, 2.5vw, 22px); }
+.career-overview div + div { border-inline-start: 1px solid var(--line); }
+.career-overview dt { color: var(--color-muted); font-size: clamp(.74rem, 1.6vw, .9rem); }
+.career-overview dd { color: var(--button-rose); font: 650 clamp(1.43rem, 3vw, 2rem)/1.15 var(--font-mono); letter-spacing: -.06em; }
+.career-overview-note { margin-top: 9px; color: var(--color-muted); font-size: .8rem; }
+
+.career-timeline {
+  --timeline-inset: clamp(27px, 5vw, 58px);
+  --timeline-node: 15px;
+  --timeline-node-top: 34px;
+  position: relative;
+  display: grid;
+  gap: 20px;
+  margin-top: 23px;
+  padding-inline-start: var(--timeline-inset);
+}
+.career-track {
+  position: absolute;
+  inset: var(--timeline-node-top) auto var(--timeline-node-top) calc(var(--timeline-node) / 2 - 1px);
+  width: 2px;
+  background: var(--line);
+  overflow: hidden;
+}
+.career-track span { display: block; width: 100%; height: 100%; background: var(--color-accent); transform-origin: top; }
+@media (prefers-reduced-motion: reduce) {
+  .career-track span { transform: none !important; }
+}
+.career-entry { position: relative; min-width: 0; }
+.career-node {
+  position: absolute;
+  top: var(--timeline-node-top);
+  inset-inline-start: calc(-1 * var(--timeline-inset));
+  width: var(--timeline-node);
+  height: var(--timeline-node);
+  border: 2px solid var(--color-accent);
+  border-radius: 50%;
+  background: var(--color-background);
+  transition: background .2s, box-shadow .2s;
+}
+.career-entry[data-seen="true"] .career-node { background: var(--button-rose); box-shadow: 0 0 0 4px var(--surface-rose); }
+.career-card, .academic-card, .language-card, .hobby-card { padding: clamp(16px, 3vw, 31px); transition: border-color .2s, box-shadow .2s, transform .2s; }
+.background-card-header { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: clamp(12px, 2.4vw, 20px); }
+.background-logo {
+  display: grid;
+  position: relative;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  flex: none;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--button-rose);
+  background: var(--color-panel);
+}
+.background-logo img { object-fit: contain; padding: 5px; transition: transform .22s; }
+.background-card-title h3 { margin-top: 4px; font-size: clamp(1.19rem, 2.7vw, 1.85rem); text-wrap: pretty; }
+.card .background-kicker, .card .background-category { margin-top: 0; line-height: 1.38; }
+.card .background-kicker { color: var(--button-rose); font-size: .88rem; font-weight: 650; }
+.card .background-category { margin-top: 6px; font-size: .82rem; }
+.background-card-meta { display: grid; justify-items: end; align-content: start; gap: 6px; text-align: end; }
+.background-date { color: var(--color-foreground); font: 540 .78rem/1.45 var(--font-mono); }
+.background-location { display: inline-flex; align-items: center; gap: 5px; color: var(--color-muted); font-size: .82rem; }
+.background-location svg, .academic-domain svg { color: var(--button-rose); flex: none; }
+.career-card .career-summary { max-width: 76ch; margin-top: 17px; }
+.career-achievements { margin-top: 20px; padding: clamp(12px, 2.3vw, 19px); border: 1px solid var(--line); border-radius: 10px; background: var(--color-background); }
+.career-achievements dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+.career-achievements dl > div { display: flex; flex-direction: column-reverse; justify-content: start; gap: 3px; }
+.career-achievements dt { font-size: .79rem; color: var(--color-muted); }
+.career-achievements dd { color: var(--button-rose); font: 650 clamp(1.22rem, 3.4vw, 1.85rem)/1.18 var(--font-mono); font-variant-numeric: tabular-nums; }
+.career-achievements p { margin-top: 0; font-size: .82rem; }
+.career-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 19px; }
+.career-workflow { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 17px; }
+.career-workflow li, .career-workflow li > span { display: flex; align-items: center; gap: 6px; }
+.career-workflow li > span {
+  min-height: 29px;
+  padding: 4px 7px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  color: var(--color-foreground);
+  background: var(--color-background);
+  font-size: .79rem;
+}
+.career-workflow img { width: 16px; height: 16px; object-fit: contain; }
+.career-workflow-arrow { color: var(--color-accent); }
+.career-contribution { margin-top: 16px; border-top: 1px solid var(--line); }
+.career-contribution button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  border-radius: 4px;
+  color: var(--button-rose);
+  font-size: .89rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+.career-contribution button:hover { color: var(--hover-rose); text-decoration: underline; text-underline-offset: 4px; }
+.career-contribution-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows .24s ease, opacity .2s;
+}
+.career-contribution-panel > div { overflow: hidden; }
+.career-contribution-panel p { max-width: 76ch; margin-top: 0; }
+.career-contribution[data-open="true"] .career-contribution-panel { grid-template-rows: 1fr; opacity: 1; }
+
+.academic-grid, .language-grid { display: grid; gap: 14px; margin-top: 22px; }
+.academic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.academic-card { display: flex; flex-direction: column; align-items: start; gap: 14px; height: 100%; }
+.academic-card .background-card-header { grid-template-columns: auto minmax(0, 1fr); }
+.academic-domain { display: flex; align-items: center; gap: 8px; font-size: .9rem; font-weight: 560; }
+.academic-details { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 16px; margin-top: auto; }
+.academic-card .project-pills strong { color: var(--color-foreground); }
+.academic-projects { display: grid; gap: 10px; margin-top: 20px; }
+.academic-project { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 13px 18px; }
+.academic-project h3 { font-size: clamp(.97rem, 2vw, 1.12rem); letter-spacing: -.025em; text-wrap: pretty; }
+.background-small-icon {
+  display: grid;
+  place-items: center;
+  width: 35px;
+  height: 35px;
+  border-radius: var(--radius-control);
+  background: var(--surface-rose);
+  color: var(--button-rose);
+}
+.language-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.language-card { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.language-card h3 { margin-top: 8px; font-size: clamp(1.12rem, 2.5vw, 1.42rem); }
+.language-card p { margin-top: 3px; font-size: .85rem; }
+.language-flag { width: 23px; height: 16px; object-fit: contain; object-position: left; }
+.language-ring { display: grid; flex: none; place-items: center; width: clamp(56px, 8vw, 76px); aspect-ratio: 1; }
+.language-ring > * { grid-area: 1 / 1; }
+.language-ring svg { width: 100%; transform: rotate(-90deg); }
+.language-ring circle { stroke-width: 4px; }
+.language-ring-track { stroke: var(--surface-rose); }
+.language-ring-value { stroke: var(--color-accent); stroke-linecap: round; }
+.language-ring strong { color: var(--button-rose); font: 650 .98rem/1 var(--font-mono); }
+.language-scale { display: flex; flex-wrap: wrap; gap: 5px 13px; margin-top: 13px; color: var(--color-muted); font-size: .8rem; }
+.language-scale span { font-family: var(--font-mono); }
+.hobby-card h3 { margin-top: 10px; }
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :is(.career-card, .academic-card, .language-card, .hobby-card):hover { transform: translateY(-3px); }
+  :is(.career-card, .academic-card):hover .background-logo img { transform: scale(1.04); }
+}
+@media (max-width: 760px) {
+  .academic-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 620px) {
+  .background-header h1 { font-size: clamp(2rem, 8.8vw, 2.55rem); }
+  .career-timeline { --timeline-inset: 20px; --timeline-node: 10px; --timeline-node-top: 30px; gap: 15px; }
+  .career-entry[data-seen="true"] .career-node { box-shadow: 0 0 0 2px var(--surface-rose); }
+  .background-card-header { grid-template-columns: auto minmax(0, 1fr); }
+  .background-card-meta { grid-column: 1 / -1; justify-items: start; text-align: start; gap: 4px; }
+  .background-logo { width: 48px; height: 48px; border-radius: 9px; }
+  .language-grid { grid-template-columns: minmax(0, 1fr); }
+  .language-ring { width: 62px; }
+  .academic-project { grid-template-columns: auto minmax(0, 1fr); gap: 5px 11px; padding: 12px; }
+  .academic-project .background-small-icon { grid-row: span 2; align-self: start; }
+  .academic-project .background-date { grid-column: 2; }
+}
+@media (max-width: 385px) {
+  .career-workflow { gap: 5px; }
+  .career-workflow li, .career-workflow li > span { gap: 4px; }
+  .career-workflow li > span { padding-inline: 5px; }
+  .career-achievements dt { font-size: .72rem; }
+}

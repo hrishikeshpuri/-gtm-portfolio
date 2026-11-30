@@ -6,15 +6,20 @@ import Link from "next/link";
 import { BrandLogo } from "./brand-logo";
 
 const sections = [
-  { id: "home", label: "Home" },
-  { id: "about", label: "About" },
-  { id: "expertise", label: "Expertise" },
-  { id: "tech-stack", label: "Tech Stack" },
-  { id: "projects", label: "Projects" },
-  { id: "contact", label: "Contact" },
+  { id: "home", label: "Home", href: "/" },
+  { id: "expertise", label: "Expertise", href: "/#expertise" },
+  { id: "tech-stack", label: "Tech Stack", href: "/#tech-stack" },
+  { id: "projects", label: "Projects", href: "/projects" },
+  { id: "experience", label: "Experience", href: "/experience" },
+  { id: "education", label: "Education", href: "/education" },
+  { id: "contact", label: "Contact", href: "/#contact" },
 ];
 
-export function Navigation({ name, title, projectsPage = false }: { name: string; title: string; projectsPage?: boolean }) {
+export function Navigation({ name, title, page = "home" }: {
+  name: string;
+  title: string;
+  page?: "home" | "projects" | "experience" | "education";
+}) {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("home");
   const [scrolled, setScrolled] = useState(false);
@@ -22,10 +27,10 @@ export function Navigation({ name, title, projectsPage = false }: { name: string
   const header = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const targets = sections.flatMap(({ id }) => {
-      const element = document.getElementById(id);
-      return element ? [element] : [];
-    });
+    const targets = page === "home"
+      ? sections.filter(({ href }) => href === "/" || href.startsWith("/#"))
+        .map(({ id }) => document.getElementById(id)).filter((element) => element !== null)
+      : [];
     let frame = 0;
 
     function update() {
@@ -49,10 +54,16 @@ export function Navigation({ name, title, projectsPage = false }: { name: string
       window.removeEventListener("resize", schedule);
       window.cancelAnimationFrame(frame);
     };
-  }, []);
+  }, [page]);
 
   function navigate(event: MouseEvent<HTMLAnchorElement>, id: string) {
-    if (!open || !toggle.current?.getClientRects().length || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (page === "home" && id === "home" && event.currentTarget.getAttribute("href") === "/") {
+      event.preventDefault();
+      if (window.location.hash || window.location.search) window.history.pushState(null, "", "/");
+      window.scrollTo({ top: 0 });
+    }
+    if (!open || !toggle.current?.getClientRects().length) return;
     document.getElementById(id)?.focus({ preventScroll: true });
     setOpen(false);
   }
@@ -67,7 +78,7 @@ export function Navigation({ name, title, projectsPage = false }: { name: string
       }
     }}>
       <nav className="shell nav" aria-label="Main navigation">
-        <Link href={projectsPage ? "/" : "#home"} className="brand brand-mark" aria-label={`${name}, home`} onClick={(event) => navigate(event, "home")}>
+        <Link href={page === "home" ? "#home" : "/"} className="brand brand-mark" aria-label={`${name}, home`} onClick={(event) => navigate(event, "home")}>
           <BrandLogo animate />
           <span className="brand-label"><span>{name}</span><span>{title}</span></span>
         </Link>
@@ -76,10 +87,9 @@ export function Navigation({ name, title, projectsPage = false }: { name: string
         </button>
         <div className="nav-links" id="nav-links" data-open={open}>
           <div className="nav-group">
-            {sections.map(({ id, label }) => {
-              const href = id === "projects" ? "/projects" : `${projectsPage ? "/" : ""}#${id}`;
-              const current = projectsPage ? id === "projects" : active === id;
-              return <Link key={id} href={href} aria-current={current ? (projectsPage ? "true" : "location") : undefined} onClick={(event) => navigate(event, id)}>{label}</Link>;
+            {sections.map(({ id, label, href }) => {
+              const current = page === "home" ? active === id : id === page;
+              return <Link key={id} href={href} aria-current={current ? (href.includes("#") ? "location" : "page") : undefined} onClick={(event) => navigate(event, id)}>{label}</Link>;
             })}
           </div>
         </div>

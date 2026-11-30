@@ -42,7 +42,12 @@ a, button { touch-action: manipulation; }
 .nav-group a, .footer a { color: var(--color-muted); font-size: .875rem; transition: color .18s, background .18s; }
 .nav-group a { display: grid; align-items: center; min-height: 44px; padding-inline: 12px; border-radius: var(--radius-control); }
 .nav-group a:hover, .footer a:hover { color: var(--hover-rose); }
-.nav-group a[aria-current] { color: var(--button-rose); background: var(--surface-rose); }
+.nav-group a[aria-current] { color: var(--hover-rose); background: var(--surface-rose); }
+@media (min-width: 721px) and (max-width: 900px) {
+  .nav { gap: 8px; }
+  .nav-group { gap: 2px; }
+  .nav-group a { padding-inline: 7px; font-size: .8125rem; }
+}
 .menu-toggle { display: none; }
 
 .hero { position: relative; isolation: isolate; border-bottom: 1px solid var(--line); background: radial-gradient(ellipse at 75% 0%, var(--surface-rose), transparent 63%); }

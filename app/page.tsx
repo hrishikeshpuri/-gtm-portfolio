@@ -1,13 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import dynamic from "next/dynamic";
-import { Bot, Cable, Database, Download, Focus, GitBranch, Layers3, MapPin, TrendingUp, Workflow as WorkflowIcon } from "lucide-react";
+import { Bot, Cable, Database, Download, Focus, GitBranch, Layers3, TrendingUp, Workflow as WorkflowIcon } from "lucide-react";
 import { ContactLink } from "@/components/contact-link";
-import { BrandLogo } from "@/components/brand-logo";
+import { SiteContact, SiteFooter } from "@/components/site-contact";
 import { Navigation } from "@/components/navigation";
 import { TechStack } from "@/components/technology-stack";
 import { Reveal } from "@/components/reveal";
-import { emailLink, portfolio, webUrl } from "@/lib/portfolio";
+import { portfolio, webUrl } from "@/lib/portfolio";
 import { absoluteUrl, publicAsset } from "@/lib/site";
 
 const OrbitalGTMEngine = dynamic(() => import("@/components/orbital-gtm-engine").then((module) => module.OrbitalGTMEngine));
@@ -82,8 +82,6 @@ export default function Home() {
     sameAs: [linkedin, github].filter(Boolean),
     image: profile ? absoluteUrl(profile) : undefined,
   };
-  const email = emailLink(portfolio.email);
-  const phone = `tel:${portfolio.phone.replace(/[\s().-]/g, "")}`;
 
   return (
     <>
@@ -143,31 +141,9 @@ export default function Home() {
         </section>
         <TechStack />
         {profile && <div className="shell section"><OrbitalGTMEngine /></div>}
-        <section className="shell section contact-section" id="contact" aria-labelledby="contact-title" tabIndex={-1}>
-          <div className="contact">
-            <h2 id="contact-title">Let&apos;s engineer growth together.</h2>
-            <address>
-              <ul className="contact-links">
-                <li><ContactLink channel="email" href={email} text={portfolio.email} /></li>
-                <li><ContactLink channel="phone" href={phone} text={portfolio.phone} /></li>
-                {linkedin && <li><ContactLink channel="linkedin" href={linkedin} text="LinkedIn" /></li>}
-                {github && <li><ContactLink channel="github" href={github} text="GitHub" /></li>}
-                <li className="contact-location"><MapPin size={16} aria-hidden="true" />{portfolio.location}</li>
-              </ul>
-            </address>
-          </div>
-        </section>
+        <SiteContact />
       </main>
-      <footer className="shell footer">
-        <Link href="#home" className="brand footer-brand" aria-label={`${portfolio.name}, home`}>
-          <BrandLogo size={32} />
-          <span>{portfolio.name}</span>
-        </Link>
-        <div className="footer-actions">
-          <ContactLink channel="email" href={email} />
-          <a href="#home">Back to top</a>
-        </div>
-      </footer>
+      <SiteFooter home />
     </>
   );
 }

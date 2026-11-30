@@ -6,7 +6,7 @@ export default function ProjectsLayout({ children }: { children: ReactNode }) {
   return (
     <>
       <a href="#main" className="skip-link">Skip to content</a>
-      <Navigation name={portfolio.name} title={portfolio.title} projectsPage />
+      <Navigation name={portfolio.name} title={portfolio.title} page="projects" />
       {children}
     </>
   );

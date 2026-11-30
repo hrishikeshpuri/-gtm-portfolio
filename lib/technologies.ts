@@ -177,7 +177,22 @@ const projectTechnologies = {
 } satisfies Record<string, TechnologyBadge>;
 
 type HomepageTechnologyId = (typeof technologies)[number]["id"];
-export type TechnologyId = HomepageTechnologyId | keyof typeof projectTechnologies;
+const experienceTechnologies = {
+  heyreach: { name: "HeyReach" },
+  claude: { name: "Claude" },
+  airtable: { name: "Airtable", logoPath: "/logos/airtable.png" },
+  typeform: { name: "Typeform" },
+  zapier: { name: "Zapier", logoPath: "/logos/zapier.png" },
+  odoo: { name: "Odoo" },
+  hubspot: { name: "HubSpot" },
+  zoho: { name: "Zoho" },
+  zoominfo: { name: "ZoomInfo" },
+  "power-bi": { name: "Power BI" },
+  tableau: { name: "Tableau" },
+  asana: { name: "Asana" },
+} satisfies Record<string, TechnologyBadge>;
+
+export type TechnologyId = HomepageTechnologyId | keyof typeof projectTechnologies | keyof typeof experienceTechnologies;
 
 const homepageBadges = Object.fromEntries(
   technologies.map(({ id, name, logoPath }) => [id, { name, logoPath }]),
@@ -186,5 +201,6 @@ const homepageBadges = Object.fromEntries(
 export const technologyRegistry: Record<TechnologyId, TechnologyBadge> = {
   ...homepageBadges,
   ...projectTechnologies,
+  ...experienceTechnologies,
   codex: { ...homepageBadges.codex, name: "OpenAI Codex" },
 };
